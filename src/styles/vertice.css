@@ -354,8 +354,8 @@
   border: max(1.5px, calc(var(--u) * 2)) solid var(--primary);
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.01);
+  /* sem a linha -webkit- manual: a build gera o prefixo, e com as duas o minificador descartava a sem prefixo */
   backdrop-filter: blur(calc(var(--u) * 8.55));
-  -webkit-backdrop-filter: blur(calc(var(--u) * 8.55));
   box-shadow: calc(var(--u) * -6) calc(var(--u) * -3) calc(var(--u) * 6) calc(var(--u) * -3) rgba(255, 97, 27, 0.55);
 }
 .fv-conecta__btn svg {
