@@ -14,6 +14,8 @@ export default defineConfig({
         sobre: page('./sobre/index.html'),
         servicos: page('./servicos/index.html'),
         'formula-vertice': page('./servicos/formula-vertice/index.html'),
+        cases: page('./cases/index.html'),
+        clientes: page('./clientes/index.html'),
         'case-helena-bay': page('./cases/helena-bay/index.html'),
         'case-leman-view': page('./cases/leman-view/index.html'),
         'case-madri': page('./cases/madri/index.html'),

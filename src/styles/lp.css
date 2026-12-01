@@ -1,0 +1,186 @@
+/* Páginas de listagem: /cases/ e /clientes/ */
+.page--lp {
+  background: var(--secondary-dark);
+}
+.lp-hero {
+  position: relative;
+  min-height: max(420px, calc(var(--u) * 620));
+  overflow: hidden;
+}
+.lp-hero__bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--secondary-dark) 60%, var(--secondary-deep));
+}
+/* fim do topo se dissolve na cor da seção seguinte (sem corte seco) */
+.page--lp {
+  --lp-next: var(--secondary-dark);
+}
+.page--lp:has(.band--a) {
+  --lp-next: var(--secondary);
+}
+.lp-hero__bg::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 55%;
+  background: linear-gradient(to bottom, transparent, var(--lp-next));
+}
+.lp-hero__bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.25;
+  mix-blend-mode: luminosity;
+}
+.lp-hero__content {
+  position: relative;
+  min-height: inherit;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: max(56px, calc(var(--u) * 110));
+}
+.lp-hero__title {
+  display: flex;
+  flex-direction: column;
+  font-weight: 800;
+  font-size: max(64px, calc(var(--u) * 160));
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.lp-hero__script {
+  margin: -0.12em 0 0 0.4em;
+  font-family: var(--font-script, 'Playfair Display', serif);
+  font-weight: 400;
+  text-transform: none;
+  color: #fff;
+}
+.lp-hero__side {
+  max-width: max(320px, calc(var(--u) * 460));
+  padding-bottom: 0.6em;
+}
+.lp-hero__bar {
+  display: block;
+  margin-bottom: 20px;
+}
+.lp-hero__text {
+  font-size: var(--fs-18);
+  line-height: 1.35;
+  color: #fff;
+}
+
+/* lista de cases: uma linha por case, lados alternados, capa inteira (sem corte) */
+.lp-cases {
+  display: flex;
+  flex-direction: column;
+  gap: max(72px, calc(var(--u) * 140));
+  padding-block: max(64px, calc(var(--u) * 120)) max(96px, calc(var(--u) * 180));
+}
+.lp-case {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: max(32px, calc(var(--u) * 96));
+  color: #fff;
+}
+.lp-case:nth-child(even) {
+  grid-template-columns: 1fr 1.35fr;
+}
+.lp-case:nth-child(even) .lp-case__media {
+  order: 2;
+}
+.lp-case__media {
+  display: flex;
+  justify-content: center;
+  border-radius: max(16px, calc(var(--u) * 24));
+  overflow: hidden;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+}
+.lp-case__media img {
+  display: block;
+  width: 100%;
+  max-height: max(420px, calc(var(--u) * 640));
+  height: auto;
+  object-fit: contain;
+  transition: scale 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lp-case__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: max(14px, calc(var(--u) * 20));
+}
+.lp-case__num {
+  font-weight: 700;
+  font-size: max(14px, calc(var(--u) * 18));
+  color: var(--primary);
+  letter-spacing: 0.1em;
+}
+.lp-case__name {
+  font-weight: 800;
+  font-size: max(32px, calc(var(--u) * 64));
+  line-height: 1;
+  text-transform: uppercase;
+}
+.lp-case__text {
+  max-width: 34ch;
+  font-size: var(--fs-18);
+  line-height: 1.4;
+  opacity: 0.8;
+}
+.lp-case__cta {
+  display: inline-flex;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 12px 22px;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: max(13px, calc(var(--u) * 15));
+  transition: background 0.3s ease;
+}
+.lp-case__cta span {
+  transition: translate 0.3s ease;
+}
+.lp-case:hover .lp-case__media img,
+.lp-case:focus-visible .lp-case__media img {
+  scale: 1.04;
+}
+.lp-case:hover .lp-case__cta,
+.lp-case:focus-visible .lp-case__cta {
+  background: var(--primary);
+}
+.lp-case:hover .lp-case__cta span {
+  translate: 4px 0;
+}
+@media (max-width: 900px) {
+  .lp-hero__content {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding-top: 140px;
+  }
+  .lp-case {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .lp-case:nth-child(even) {
+    grid-template-columns: 1fr;
+  }
+  .lp-case:nth-child(even) .lp-case__media {
+    order: 0;
+  }
+}
+/* Clientes: na Home os parceiros vêm depois de um vídeo/linha e têm muito respiro em cima; aqui encostam no topo */
+/* padding (não margin) no espaço de cima: a margem do título "vazava" para fora da faixa e mostrava o fundo escuro */
+.page--lp .partners {
+  padding-top: max(24px, calc(var(--u) * 40));
+}
+.page--lp .partners__heading {
+  margin-top: 0;
+}

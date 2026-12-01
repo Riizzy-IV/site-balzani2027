@@ -487,7 +487,7 @@ export default function CasePage({ data, hero }) {
             </>
           )}
           <div className="container">
-            <a className="cs-back" href="/#cases">
+            <a className="cs-back" href="/cases/">
               <span className="cs-back__icon">
                 <img src={cimg('icon-voltar.svg')} alt="" width="8.67133" height="10.5603" />
               </span>
