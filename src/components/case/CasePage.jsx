@@ -150,6 +150,47 @@ function Linhas({ lines }) {
   ))
 }
 
+/**
+ * Vídeo do YouTube com "capa": thumbnail + botão play; o player (youtube-nocookie)
+ * só carrega no clique — a página continua leve.
+ */
+function YoutubeVideo({ id, title, poster, thumb = 'maxresdefault' }) {
+  const [playing, setPlaying] = useState(false)
+  if (playing) {
+    return (
+      <iframe
+        className="cs-yt__frame"
+        src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`}
+        title={title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+      />
+    )
+  }
+  return (
+    <button type="button" className="cs-yt__cover" onClick={() => setPlaying(true)} aria-label={`Assistir: ${title}`}>
+      <img
+        src={poster || `https://i.ytimg.com/vi/${id}/${thumb}.jpg`}
+        alt=""
+        loading="lazy"
+        onLoad={(e) => {
+          // sem thumbnail em alta, o YouTube devolve uma imagem cinza de 120px (e não um erro)
+          const el = e.currentTarget
+          if (!poster && el.naturalWidth <= 120 && !el.src.includes('hqdefault')) {
+            el.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+          }
+        }}
+        onError={(e) => {
+          e.currentTarget.onerror = null
+          e.currentTarget.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+        }}
+      />
+      <span className="cs-yt__play" aria-hidden />
+    </button>
+  )
+}
+
 function Midia({ src, poster, alt }) {
   if (src) return <video src={src} poster={poster} autoPlay muted loop playsInline />
   return poster ? <img src={poster} alt={alt || ''} loading="lazy" /> : null
@@ -285,9 +326,13 @@ export default function CasePage({ data, hero }) {
         </section>
 
         {/* sem vídeo nem capa (ex.: capa exportada toda preta), a faixa some em vez de virar um bloco preto */}
-        {(video.src || video.poster) && (
+        {(video.youtube || video.src || video.poster) && (
           <section className="cs-video" aria-label="Vídeo conceito">
-            <Midia src={video.src} poster={video.poster} />
+            {video.youtube ? (
+              <YoutubeVideo id={video.youtube} title={`Vídeo conceito — ${data.name}`} poster={video.poster} thumb={video.thumb} />
+            ) : (
+              <Midia src={video.src} poster={video.poster} />
+            )}
           </section>
         )}
 

@@ -20,7 +20,8 @@ export default function Hero() {
         .timeline({ defaults: { ease: 'power3.out' } })
         .from('.hero__logo3d', { opacity: 0, scale: 0.9, duration: 1.4 })
         .from('.hero__title > span', { y: 50, opacity: 0, duration: 1, stagger: 0.12 }, '-=1.1')
-        .from('.hero__bottom > *, .hero__more', { y: 20, opacity: 0, duration: 0.8, stagger: 0.1 }, '-=0.6')
+        // fromTo: destino explícito, para nunca terminar deslocado
+        .fromTo('.hero__bottom > *, .hero__more', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.1 }, '-=0.6')
       // flutuação contínua do Z 3D
       gsap.to('.hero__logo3d', {
         y: -16,

@@ -39,10 +39,12 @@
   font-weight: 500;
   font-size: var(--fs-16);
   white-space: nowrap;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  /* hover usa `translate` (e não `transform`): o GSAP anima `transform` na entrada, e uma
+     transition no mesmo transform fazia o botão ficar preso deslocado */
+  transition: translate 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 .pill:hover {
-  transform: translateY(-2px);
+  translate: 0 -2px;
   box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.5);
 }
 .pill:hover .arrow-icon {
@@ -1953,69 +1955,123 @@
 .instagram__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: calc(var(--u) * 4);
-  margin-top: calc(var(--u) * 96);
+  gap: max(12px, calc(var(--u) * 24));
+  margin-top: calc(var(--u) * 72);
 }
+/* card vertical 4:5 (formato do feed do Instagram) com cantos arredondados */
 .instagram__post {
-  aspect-ratio: 1;
-  background: #d9d9d9;
-  overflow: hidden;
-  transition: opacity 0.3s ease;
-}
-.instagram__post:hover {
-  opacity: 0.85;
-}
-.instagram__post.has-image {
   position: relative;
-  background: var(--secondary);
+  aspect-ratio: 4 / 5;
+  border-radius: max(16px, calc(var(--u) * 24));
+  background: linear-gradient(160deg, rgba(47, 121, 168, 0.25), rgba(2, 28, 37, 0.6));
+  box-shadow: 0 0 0 1px rgba(175, 210, 223, 0.12), 0 24px 50px -28px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
 }
-.instagram__post.has-image:hover {
-  opacity: 1;
+.instagram__post:hover,
+.instagram__post:focus-visible {
+  transform: translateY(-8px);
+  box-shadow: 0 0 0 1px rgba(255, 97, 27, 0.55), 0 34px 60px -26px rgba(255, 97, 27, 0.45);
+  outline: none;
 }
 .instagram__post > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .instagram__post:hover > img {
-  transform: scale(1.06);
+  transform: scale(1.07);
 }
-/* hover: véu laranja com o ícone do Instagram */
+/* degradê leve embaixo, sempre visível, para dar profundidade */
+.instagram__post.has-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(0, 22, 36, 0.55), transparent 45%);
+  pointer-events: none;
+}
+/* hover: legenda do post + "Ver no Instagram" sobem de baixo */
 .instagram__overlay {
   position: absolute;
   inset: 0;
+  z-index: 2;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 97, 27, 0.78);
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: max(16px, calc(var(--u) * 24));
+  background: linear-gradient(to top, rgba(0, 22, 36, 0.92) 10%, rgba(0, 36, 58, 0.35) 65%, transparent);
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.4s ease;
 }
-.instagram__overlay img {
-  width: max(28px, calc(var(--u) * 44));
-  height: auto;
-  transform: scale(0.8);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+.instagram__caption {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: var(--fs-16);
+  line-height: 1.4;
+  color: var(--white);
+  transform: translateY(14px);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.instagram__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--primary);
+  font-weight: 700;
+  font-size: max(12px, calc(var(--u) * 14));
+  color: var(--white);
+  transform: translateY(14px);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
+}
+.instagram__cta img {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) invert(1); /* ícone laranja ficaria invisível no botão laranja */
 }
 .instagram__post:hover .instagram__overlay,
 .instagram__post:focus-visible .instagram__overlay {
   opacity: 1;
 }
-.instagram__post:hover .instagram__overlay img {
-  transform: scale(1);
+.instagram__post:hover .instagram__caption,
+.instagram__post:hover .instagram__cta,
+.instagram__post:focus-visible .instagram__caption,
+.instagram__post:focus-visible .instagram__cta {
+  transform: none;
 }
-/* selo de vídeo/reel */
+/* selo de reel */
 .instagram__badge {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  border-style: solid;
-  border-width: 7px 0 7px 12px;
-  border-color: transparent transparent transparent var(--white);
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 6px 8px;
+  border-radius: 999px;
+  background: rgba(0, 22, 36, 0.55);
+  backdrop-filter: blur(8px);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--white);
 }
-
+.instagram__badge i {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent var(--white);
+}
 /* ---------- Footer ---------- */
 
 .footer {
@@ -2790,7 +2846,12 @@
   }
   .instagram__grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
     margin-top: 32px;
+  }
+  /* toque: legenda escondida, o card inteiro já é o link */
+  .instagram__caption {
+    display: none;
   }
 
   /* Footer */

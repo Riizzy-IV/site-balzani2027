@@ -1,9 +1,29 @@
 // Formulário de contato em etapas (pop-up aberto por qualquer link "#contato" do site).
 // As perguntas e opções são as do formulário atual da Balzani.
 
-// TODO: definir para onde os contatos vão (CRM, planilha, e-mail...). Recebe um POST com JSON.
-// Enquanto estiver vazio, o envio é só simulado no navegador — NENHUM contato é salvo.
-export const LEAD_ENDPOINT = ''
+// Webhook do Make que recebe os formulários do site (POST com JSON).
+// O campo "formulario" diz de onde veio: "contato" (pop-up) ou "newsletter" (rodapé).
+export const LEAD_ENDPOINT = 'https://hook.us1.make.com/gp8peabjb51kq0obkpxq84ytu0nu2syl'
+
+/** Envia um formulário para o webhook com a página de origem e as UTMs. */
+export async function sendToWebhook(formulario, fields) {
+  const params = new URLSearchParams(window.location.search)
+  const payload = {
+    formulario,
+    ...fields,
+    pagina: window.location.href,
+    utm_source: params.get('utm_source') || '',
+    utm_medium: params.get('utm_medium') || '',
+    utm_campaign: params.get('utm_campaign') || '',
+    enviado_em: new Date().toISOString(),
+  }
+  const r = await fetch(LEAD_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+  if (!r.ok) throw new Error(`HTTP ${r.status}`)
+}
 
 export const LEAD_STEPS = [
   {

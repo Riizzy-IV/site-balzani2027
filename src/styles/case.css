@@ -149,6 +149,89 @@
   object-fit: cover;
 }
 
+/* vídeo do YouTube: capa com play; o player só carrega no clique */
+.cs-yt__frame,
+.cs-yt__cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.cs-yt__cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: #000;
+  overflow: hidden;
+}
+.cs-yt__cover img {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.8s ease;
+}
+.cs-yt__cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 36, 58, 0.55), rgba(0, 36, 58, 0.1) 60%);
+  transition: opacity 0.4s ease;
+}
+.cs-yt__cover:hover img {
+  transform: scale(1.03);
+}
+.cs-yt__cover:hover::after {
+  opacity: 0.6;
+}
+.cs-yt__cover:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: -3px;
+}
+.cs-yt__play {
+  --s: max(64px, calc(var(--u) * 120));
+  position: relative;
+  z-index: 1;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+.cs-yt__play::before {
+  content: '';
+  position: absolute;
+  left: 54%;
+  top: 50%;
+  border-style: solid;
+  border-width: calc(var(--s) * 0.16) 0 calc(var(--s) * 0.16) calc(var(--s) * 0.26);
+  border-color: transparent transparent transparent var(--white);
+  transform: translate(-50%, -50%);
+}
+.cs-yt__play::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  animation: cs-play-pulse 2.2s ease-out infinite;
+}
+@keyframes cs-play-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+.cs-yt__cover:hover .cs-yt__play {
+  transform: scale(1.08);
+  background: var(--primary-soft);
+}
+
 /* ---------- Book ---------- */
 
 .cs-book {

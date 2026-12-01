@@ -40,7 +40,7 @@ export const LEMAN = {
   alinhamento: 'title',
   // vídeos: preenchimentos de vídeo no Figma (não exportáveis); a capa é o quadro exportado do Figma.
   // Coloque os .mp4 em public/img/cases/leman-view/ e informe aqui.
-  video: { src: null, poster: img('video-conceito-capa.jpg') },
+  video: { youtube: 'oV8hDm-EtYo', src: null, poster: null },
   book: { src: img('books.jpg'), alt: 'Book do Léman View e materiais de papelaria', bg: 'linear-gradient(to bottom, #eaeaea calc(var(--u) * 1068), #fff calc(var(--u) * 1068))', top: 31, h: 1037, total: 1080 },
   compare: { antes: img('antes.jpg'), depois: img('depois.jpg'), alt: 'lounge' },
   logos: [

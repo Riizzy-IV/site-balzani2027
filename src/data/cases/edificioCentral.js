@@ -35,7 +35,7 @@ export const CENTRAL = {
     ],
   },
   alinhamento: 'title',
-  video: { src: null, poster: img('video-conceito-capa.jpg') },
+  video: { youtube: 'pHjjhmB1CP4', thumb: 'hqdefault' /* este vídeo não tem capa em alta no YouTube */, src: null, poster: null },
   book: { src: img('book.jpg'), alt: 'Book do Edifício Central e páginas internas' },
   brandTop: 84,
   logos: [

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import gsap from 'gsap'
-import { LEAD_ENDPOINT, LEAD_STEPS } from '../data/lead.js'
+import { LEAD_STEPS, sendToWebhook } from '../data/lead.js'
 import '../styles/lead.css'
 import { prefersReducedMotion, setScrollLocked } from '../lib/smoothScroll.js'
 
@@ -175,33 +175,16 @@ export default function LeadModal() {
   const submit = async () => {
     if (data.empresa_url) return setStatus('done') // honeypot: robôs preenchem o campo escondido
     setStatus('sending')
-    const params = new URLSearchParams(window.location.search)
-    const payload = {
-      nome: data.nome.trim(),
-      telefone: data.telefone,
-      email: data.email.trim(),
-      site: data.site.trim(),
-      perfil: data.perfil,
-      vgv: data.vgv,
-      previsao: data.previsao,
-      pagina: window.location.href,
-      utm_source: params.get('utm_source') || '',
-      utm_medium: params.get('utm_medium') || '',
-      utm_campaign: params.get('utm_campaign') || '',
-      enviado_em: new Date().toISOString(),
-    }
     try {
-      if (LEAD_ENDPOINT) {
-        const r = await fetch(LEAD_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        })
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-      } else {
-        console.warn('[LeadModal] LEAD_ENDPOINT vazio — contato NÃO foi enviado:', payload)
-        await new Promise((r) => setTimeout(r, 700))
-      }
+      await sendToWebhook('contato', {
+        nome: data.nome.trim(),
+        telefone: data.telefone,
+        email: data.email.trim(),
+        site: data.site.trim(),
+        perfil: data.perfil,
+        vgv: data.vgv,
+        previsao: data.previsao,
+      })
       setStatus('done')
     } catch (err) {
       console.error('[LeadModal] falha no envio', err)

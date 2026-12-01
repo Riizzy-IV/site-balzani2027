@@ -78,9 +78,17 @@ export default function Instagram() {
             {p.image && (
               <>
                 <img src={p.image} alt={p.alt} loading="lazy" />
-                {p.isVideo && <span className="instagram__badge" aria-hidden />}
+                {p.isVideo && (
+                  <span className="instagram__badge" aria-hidden>
+                    <i /> Reel
+                  </span>
+                )}
+                {/* hover: legenda do post + chamada */}
                 <span className="instagram__overlay" aria-hidden>
-                  <img src={img('icon-instagram.svg')} alt="" />
+                  <span className="instagram__caption">{p.alt}</span>
+                  <span className="instagram__cta">
+                    <img src={img('icon-instagram.svg')} alt="" /> Ver no Instagram
+                  </span>
                 </span>
               </>
             )}

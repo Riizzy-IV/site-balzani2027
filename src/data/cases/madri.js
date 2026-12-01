@@ -30,7 +30,7 @@ export const MADRI = {
   alinhamento: 'title',
   // vídeo conceito: preenchimento de vídeo no Figma (não exportável); a capa exportada é 100% preta,
   // então a faixa fica oculta até o .mp4 chegar (informe em src)
-  video: { src: null, poster: null },
+  video: { youtube: '5yWJb4quoQE', src: null, poster: null },
   book: { src: img('book.jpg'), alt: 'Folder e book do Madri Condomínio Clube', bg: '#eaeaea', h: 1068, total: 1068, w: 1632, imgH: 114.15, imgTop: -7.87 },
   redes: {
     usuario: 'madri.condominioclube',

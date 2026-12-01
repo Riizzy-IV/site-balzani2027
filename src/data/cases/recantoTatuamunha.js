@@ -37,7 +37,7 @@ export const RECANTO = {
     ],
   },
   alinhamento: 'title',
-  video: { src: null, poster: img('video-conceito-capa.jpg') },
+  video: { youtube: 'rqGvPlUAQWc', thumb: 'hqdefault' /* este vídeo não tem capa em alta no YouTube */, src: null, poster: null },
   book: { src: img('book.jpg'), alt: 'Book do Recanto do Tatuamunha e páginas internas' },
   brandTop: 84,
   logos: [

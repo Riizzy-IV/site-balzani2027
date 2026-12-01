@@ -136,14 +136,16 @@
   top: calc(var(--u) * 756);
   width: calc(var(--u) * 111);
   height: calc(var(--u) * 60);
-  transition: transform 0.25s ease;
 }
-.fv-descer:hover {
-  transform: translateY(4px);
-}
+/* o hover mexe só na imagem: transition no próprio .fv-descer brigava com a animação de entrada
+   do GSAP (ele lia a posição no meio da transição e o botão ficava parado 24px abaixo, em cima do texto) */
 .fv-descer img {
   width: 100%;
   height: 100%;
+  transition: transform 0.25s ease;
+}
+.fv-descer:hover img {
+  transform: translateY(4px);
 }
 .fv-hero__lead {
   left: calc(50% + var(--u) * -243);
@@ -228,7 +230,7 @@
   left: 50%;
   top: calc(var(--u) * 2053);
   width: calc(var(--u) * 554);
-  min-width: 300px;
+  min-width: 440px;
   line-height: 1.1;
   text-align: center;
   transform: translateX(-50%);

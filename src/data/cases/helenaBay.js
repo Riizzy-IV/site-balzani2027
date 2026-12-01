@@ -45,7 +45,7 @@ export const HELENA = {
   // vídeo conceito: no Figma é um preenchimento de vídeo (não exportável). Coloque o .mp4 em
   // public/img/cases/helena-bay/ e informe aqui, ex.: src: img('video-conceito.mp4')
   // a capa exportada do Figma é um quadro 100% preto: sem vídeo, a faixa fica oculta
-  video: { src: null, poster: null },
+  video: { youtube: '_F13ddXPsd4', src: null, poster: null },
   book: { src: img('book.jpg'), alt: 'Book do empreendimento Helena Bay e páginas internas', tag: 'Book' },
   compare: { antes: img('antes.jpg'), depois: img('depois.jpg'), alt: 'piscina' },
   logos: [

@@ -2,16 +2,32 @@ import { useState } from 'react'
 import { CONTACT, NAV, img } from '../data/home.js'
 import { Kicker } from './ui.jsx'
 import { isCurrent, resolveHref } from '../lib/nav.js'
+import { sendToWebhook } from '../data/lead.js'
 
 function Newsletter() {
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState('idle') // idle | sending | done | error
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault()
-    // TODO: integrar com o CRM / ferramenta de e-mail marketing
-    setSent(true)
-    e.currentTarget.reset()
+    const form = e.currentTarget
+    const fd = new FormData(form)
+    setStatus('sending')
+    try {
+      await sendToWebhook('newsletter', { nome: String(fd.get('nome')).trim(), email: String(fd.get('email')).trim() })
+      setStatus('done')
+      form.reset()
+    } catch (err) {
+      console.error('[Newsletter] falha no envio', err)
+      setStatus('error')
+    }
   }
+
+  const title = {
+    idle: 'Fique por dentro das notícias',
+    sending: 'Enviando…',
+    done: 'Obrigado! Você está inscrito.',
+    error: 'Não deu certo. Tente de novo.',
+  }[status]
 
   return (
     <form className="newsletter container" onSubmit={onSubmit} data-reveal>
@@ -19,7 +35,7 @@ function Newsletter() {
       <div className="newsletter__content">
         <p className="newsletter__title">
           <img src={img('icon-newsletter.svg')} alt="" width="40" height="40" />
-          {sent ? 'Obrigado! Você está inscrito.' : 'Fique por dentro das notícias'}
+          <span role="status">{title}</span>
         </p>
         <label className="newsletter__field">
           <span className="sr-only">Nome</span>
@@ -29,7 +45,7 @@ function Newsletter() {
           <span className="sr-only">E-mail</span>
           <input type="email" name="email" placeholder="e-mail" required autoComplete="email" />
         </label>
-        <button type="submit" className="newsletter__submit">
+        <button type="submit" className="newsletter__submit" disabled={status === 'sending'}>
           <img src={img('icon-send.svg')} alt="" width="46.7126" height="46.7126" />
           <span>enviar</span>
         </button>

@@ -19,9 +19,11 @@ export default function useReveal(scopeRef) {
 
     const ctx = gsap.context(() => {
       gsap.utils.toArray('[data-reveal]').forEach((el) => {
-        gsap.from(el, {
-          y: 40,
-          opacity: 0,
+        // fromTo (destino explícito): com .from, se o elemento tiver transition de CSS no transform,
+        // o GSAP pode ler a posição no meio da transição e o elemento fica preso deslocado
+        gsap.fromTo(el, { y: 40, opacity: 0 }, {
+          y: 0,
+          opacity: 1,
           duration: 0.9,
           ease: 'power3.out',
           scrollTrigger: { trigger: el, start: 'top 88%', once: true },
