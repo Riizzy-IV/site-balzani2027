@@ -1,10 +1,11 @@
+import { mergeEstados } from './cms.js'
 // Quantidade de clientes por estado — aparece no card ao passar o mouse / tocar no estado do mapa.
 // Só os estados listados aqui respondem ao hover. Chave = sigla (ver src/data/mapaBrasil.js).
 // O card mostra "+ de N clientes" (sem nomes de clientes).
 //
 // TODO: confirmar os números reais. Os valores abaixo são provisórios: correspondem à quantidade
 // de nomes listados por estado na apresentação comercial (que termina sempre com "e muito mais...").
-export const CLIENTES_POR_ESTADO = {
+const CLIENTES_CODIGO = {
   SP: 3,
   BA: 4,
   PR: 4,
@@ -25,3 +26,6 @@ export const CLIENTES_POR_ESTADO = {
 }
 
 export const textoClientes = (n) => `+ de ${n} ${n === 1 ? 'cliente' : 'clientes'}`
+
+// editável no WordPress (Clientes por estado)
+export const CLIENTES_POR_ESTADO = mergeEstados(CLIENTES_CODIGO)

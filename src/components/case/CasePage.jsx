@@ -6,6 +6,7 @@ import useReveal from '../../hooks/useReveal.js'
 import { prefersReducedMotion } from '../../lib/smoothScroll.js'
 import Header from '../Header.jsx'
 import Footer from '../Footer.jsx'
+import { mergeCaseData } from '../../data/cms.js'
 
 // ícones e linhas comuns a todos os cases
 const cimg = (file) => `/img/cases/${file}`
@@ -262,7 +263,9 @@ function CoresBloco({ cores }) {
 
 /** Página de case: recebe os dados do case e o topo (hero) próprio de cada um.
  *  Seções opcionais (só aparecem se existirem nos dados): compare, redes, materiais, lp.monitor. */
-export default function CasePage({ data, hero }) {
+export default function CasePage({ data: dataCodigo, hero }) {
+  // textos, vídeo e entregas editáveis no WordPress; layout continua no arquivo do case
+  const data = mergeCaseData(dataCodigo)
   const ref = useRef(null)
   useReveal(ref)
   const { conceito, feito, intro = {}, video, book, compare, redes, logos, fonte, cores, destaque, lp, materiais } = data

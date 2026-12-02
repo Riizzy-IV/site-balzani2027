@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { VIDEO, img } from '../data/home.js'
 import { SectionHeading } from '../components/ui.jsx'
+import { mergePartners } from '../data/cms.js'
 
 // `sobre` = texto do balão no hover/toque (mesmos textos da apresentação comercial)
-const LOGOS = [
+const LOGOS_CODIGO = [
   {
     src: 'partner-neymar.svg',
     w: 288,
@@ -46,6 +47,9 @@ const LOGOS = [
   },
 ]
 
+// lista editável no WordPress (Parceiros); logo nova vinda do CMS traz a URL pronta
+const LOGOS = mergePartners(LOGOS_CODIGO)
+
 // versão clara (página Sobre): logos e linhas próprias do Figma
 const LIGHT = {
   'partner-neymar.svg': ['/img/sobre/partner-neymar-dark.svg', 287.992, 72.0009],
@@ -83,9 +87,9 @@ export default function Partners({ theme = 'dark', showTopLine = true, showVideo
 
         {LOGOS.map((l, i) => {
           const tipId = `partner-tip-${i}`
-          const [src, w, h] = light ? LIGHT[l.src] : [img(l.src), l.w, l.h]
+          const [src, w, h] = l.url ? [l.url, l.w, l.h] : light ? LIGHT[l.src] : [img(l.src), l.w, l.h]
           return (
-            <div key={l.src} className={`partners__cell partners__cell--${i % 2 === 0 ? 'l' : 'r'}`}>
+            <div key={l.src || l.url} className={`partners__cell partners__cell--${i % 2 === 0 ? 'l' : 'r'}`}>
               <div
                 className={`partner ${ativo === i ? 'is-active' : ''}`}
                 tabIndex={0}

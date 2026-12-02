@@ -1,12 +1,13 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { fileURLToPath } from 'node:url'
+import cms from './cms/vite-plugin-cms.js'
 
 const page = (p) => fileURLToPath(new URL(p, import.meta.url))
 
 // Site multipágina: cada página tem seu index.html (funciona em qualquer hospedagem estática)
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), cms()],
   build: {
     rollupOptions: {
       input: {

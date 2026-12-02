@@ -1,3 +1,4 @@
+import { mergeCases, mergeLeaders, mergeNumbers } from './cms.js'
 // Conteúdo da Home. Edite aqui textos, links e listas sem mexer nos componentes.
 
 export const img = (file) => `/img/home/${file}`
@@ -164,14 +165,14 @@ export const FORMULAS = [
   },
 ]
 
-export const NUMBERS = [
+const NUMBERS_CODIGO = [
   { value: 3.1, decimals: 1, suffix: ' bi', label: 'Gerados para nossos clientes' },
   { value: 3600, decimals: 0, suffix: '', label: 'Unidades vendidas', thousands: true },
   { value: 70, decimals: 0, suffix: '', label: 'Lançamentos de sucesso' },
   { value: 5, decimals: 0, suffix: ' anos', label: 'Atuação de mercado' },
 ]
 
-export const CASES = [
+const CASES_CODIGO = [
   {
     name: 'Léman View',
     text: 'Empreendimento vertical de altíssimo padrão em Ribeirão Preto com cinema privativo',
@@ -206,7 +207,7 @@ export const CASES = [
   },
 ]
 
-export const LEADERS = [
+const LEADERS_CODIGO = [
   {
     first: 'Guilherme',
     last: 'Zimerman',
@@ -243,3 +244,8 @@ export const MEDIA = {
   featuredUrl: '#',
   image: img('media-valor.png'),
 }
+
+// conteúdo editável no WordPress (cms.balzani.com.br); sem CMS, vale o que está acima
+export const NUMBERS = mergeNumbers(NUMBERS_CODIGO)
+export const CASES = mergeCases(CASES_CODIGO)
+export const LEADERS = mergeLeaders(LEADERS_CODIGO)
