@@ -11,7 +11,7 @@ const BASE = process.argv[2] || 'http://localhost:5173'
 // fileURLToPath decodifica %5B/%20 (a pasta do projeto tem colchetes e espaços no nome)
 const OUT = fileURLToPath(new URL('./audit-out/', import.meta.url))
 mkdirSync(OUT, { recursive: true })
-const PAGES = ['/', '/sobre/', '/servicos/', '/servicos/formula-vertice/', '/cases/helena-bay/', '/cases/leman-view/', '/cases/madri/', '/cases/edificio-central/', '/cases/recanto-do-tatuamunha/']
+const PAGES = ['/', '/sobre/', '/servicos/', '/servicos/formula-vertice/', '/cases/helena-bay/', '/cases/leman-view/', '/cases/madri/', '/cases/edificio-central/', '/cases/recanto-do-tatuamunha/', '/cases/vale-das-montanhas/', '/servicos/formula-vte/']
 const WIDTHS = [1920, 1440, 1366, 1024, 768, 390, 360]
 const PORT = 9333
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe'

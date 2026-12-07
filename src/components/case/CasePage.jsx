@@ -398,7 +398,7 @@ export default function CasePage({ data: dataCodigo, hero }) {
             </div>
           </div>
 
-          {cores.estilo === 'bloco' ? (
+          {!cores ? null : cores.estilo === 'bloco' ? (
             <CoresBloco cores={cores} />
           ) : (
             <div
@@ -466,7 +466,7 @@ export default function CasePage({ data: dataCodigo, hero }) {
             src={lp.phone.src}
             alt={`Landing page do ${data.name} no celular`}
             loading="lazy"
-            style={{ '--x': lp.phone.x, '--y': lp.phone.y ?? 863, '--w': lp.phone.w }}
+            style={{ '--x': lp.phone.x, '--y': lp.phone.y ?? 863, '--w': lp.phone.w, '--ph': lp.phone.h ?? 639 }}
           />
           {lp.tiles.map((t, i) => (
             <div

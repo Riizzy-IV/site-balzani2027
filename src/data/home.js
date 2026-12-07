@@ -205,6 +205,12 @@ const CASES_CODIGO = [
     image: '/img/cases/recanto-do-tatuamunha/book.jpg',
     href: '/cases/recanto-do-tatuamunha/',
   },
+  {
+    name: 'Vale das Montanhas',
+    text: 'Residencial em Vargem Pequena onde a sofisticação encontra a serenidade das montanhas, para a Edifica Real',
+    image: '/img/cases/vale-das-montanhas/hero.jpg',
+    href: '/cases/vale-das-montanhas/',
+  },
 ]
 
 const LEADERS_CODIGO = [

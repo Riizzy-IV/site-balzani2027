@@ -23,6 +23,7 @@ export default defineConfig({
         'case-madri': page('./cases/madri/index.html'),
         'case-edificio-central': page('./cases/edificio-central/index.html'),
         'case-recanto': page('./cases/recanto-do-tatuamunha/index.html'),
+        'case-vale-das-montanhas': page('./cases/vale-das-montanhas/index.html'),
       },
     },
   },

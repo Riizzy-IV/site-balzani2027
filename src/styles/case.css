@@ -563,7 +563,7 @@
   left: calc(50% + var(--u) * (var(--x) - 960));
   top: calc(var(--u) * var(--y));
   width: calc(var(--u) * var(--w));
-  height: calc(var(--u) * 639);
+  height: calc(var(--u) * var(--ph, 639));
 }
 .cs-lp__tile {
   position: absolute;

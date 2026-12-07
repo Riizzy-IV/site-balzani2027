@@ -6,7 +6,7 @@ import { join } from 'node:path'
 
 const BASE = process.argv[2] || 'http://localhost:5173'
 const W = Number(process.argv[3] || 390)
-const PAGES = ['/', '/sobre/', '/servicos/', '/servicos/formula-vertice/', '/cases/helena-bay/', '/cases/leman-view/', '/cases/madri/', '/cases/edificio-central/', '/cases/recanto-do-tatuamunha/']
+const PAGES = ['/', '/sobre/', '/servicos/', '/servicos/formula-vertice/', '/cases/helena-bay/', '/cases/leman-view/', '/cases/madri/', '/cases/edificio-central/', '/cases/recanto-do-tatuamunha/', '/cases/vale-das-montanhas/', '/servicos/formula-vte/']
 const PORT = 9339
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${PORT}`, `--user-data-dir=${join(tmpdir(), 'balz-mobile-' + Date.now())}`, 'about:blank'])
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))

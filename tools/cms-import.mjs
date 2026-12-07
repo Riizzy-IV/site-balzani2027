@@ -80,7 +80,7 @@ async function upsert(tipo, itens) {
 // ---------- dados do site ----------
 const home = await import(new URL('src/data/home.js', root))
 const { CLIENTES_POR_ESTADO } = await import(new URL('src/data/clientesPorEstado.js', root))
-const casosArq = { 'leman-view': 'lemanView', 'helena-bay': 'helenaBay', madri: 'madri', 'edificio-central': 'edificioCentral', 'recanto-do-tatuamunha': 'recantoTatuamunha' }
+const casosArq = { 'leman-view': 'lemanView', 'helena-bay': 'helenaBay', madri: 'madri', 'edificio-central': 'edificioCentral', 'recanto-do-tatuamunha': 'recantoTatuamunha', 'vale-das-montanhas': 'valeDasMontanhas' }
 const detalhes = {}
 for (const [slug, arq] of Object.entries(casosArq)) {
   const mod = await import(new URL(`src/data/cases/${arq}.js`, root))

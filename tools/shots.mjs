@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 
 const BASE = process.env.BASE || 'http://localhost:5173'
 const [W = 1366, H = 768, ...rest] = process.argv.slice(2)
-const PAGES = rest.length ? rest : ['/', '/sobre/', '/servicos/', '/servicos/formula-vertice/', '/cases/helena-bay/', '/cases/leman-view/', '/cases/madri/', '/cases/edificio-central/', '/cases/recanto-do-tatuamunha/']
+const PAGES = rest.length ? rest : ['/', '/sobre/', '/servicos/', '/servicos/formula-vertice/', '/cases/helena-bay/', '/cases/leman-view/', '/cases/madri/', '/cases/edificio-central/', '/cases/recanto-do-tatuamunha/', '/cases/vale-das-montanhas/', '/servicos/formula-vte/']
 const OUT = fileURLToPath(new URL('./audit-out/shots/', import.meta.url))
 mkdirSync(OUT, { recursive: true })
 const PORT = 9340

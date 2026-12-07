@@ -365,6 +365,7 @@
   max-width: calc(var(--u) * 560);
 }
 .vte-numeros dd {
+  margin: 0; /* o navegador recua o <dd> 40px por padrão */
   max-width: calc(var(--u) * 425);
   font-size: var(--fs-24);
   line-height: 1.1;
@@ -415,6 +416,12 @@
   text-align: center;
 }
 
+/* listas ordenadas: zera o recuo padrão do navegador (40px à esquerda) */
+.vte-aida,
+.vte-fase ol {
+  padding: 0;
+  list-style: none;
+}
 .vte-aida {
   display: grid;
   grid-template-columns: repeat(4, calc(var(--u) * 392));
@@ -1141,7 +1148,8 @@
     font-size: 16px;
   }
   .vte-aida {
-    grid-template-columns: 1fr 1fr;
+    /* minmax(0, 1fr): sem isso a coluna cresce com o texto e a grade sai do centro */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 40px;
     width: 100%;
     margin-top: 44px;
