@@ -31,7 +31,7 @@ export function mergeLeaders(codigo) {
 
 export function mergeCases(codigo) {
   if (!temLista(cms.cases)) return codigo
-  return cms.cases.map((c) => {
+  const doCms = cms.cases.map((c) => {
     const href = c.slug_site ? `/cases/${c.slug_site}/` : null
     const local = codigo.find((l) => l.href && l.href === href) || {}
     // capa do CMS que é o mesmo arquivo do código (o WordPress renomeia: -scaled, prefixo da pasta) usa a do código
@@ -41,6 +41,9 @@ export function mergeCases(codigo) {
     // o recorte da arte do Helena só vale para a imagem do código
     return { ...local, name: c.titulo, text: ou(c.resumo, local.text), image, href: href || local.href, crop: image === local.image ? local.crop : undefined }
   })
+  // cases que só existem no código (ainda não cadastrados no WordPress) entram no fim da lista
+  const noCms = new Set(doCms.map((c) => c.href))
+  return [...doCms, ...codigo.filter((c) => c.href && !noCms.has(c.href))]
 }
 
 export function mergeEstados(codigo) {
