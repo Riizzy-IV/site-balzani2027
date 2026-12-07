@@ -161,7 +161,7 @@ export const FORMULAS = [
     lead: 'Quero zerar',
     rest: ['meu estoque'],
     logo: { src: img('formula-vte.svg'), w: 172, h: 100, alt: 'Fórmula VTE — Venda Total do Estoque' },
-    href: '#contato',
+    href: '/servicos/formula-vte/',
   },
 ]
 
