@@ -358,6 +358,18 @@
 .vte-numeros dt {
   font-size: var(--fs-64);
 }
+/* máscara da animação: o número sobe de baixo da linha */
+.vte-numeros dt {
+  /* corta só em cima e embaixo (overflow: hidden cortava o fim de "MILHÕES", que passa da largura da coluna) */
+  clip-path: inset(0 -100vw 0 -100vw);
+  padding-bottom: 0.06em;
+}
+.vte-numeros__in {
+  display: inline-block;
+}
+.vte-conta {
+  font-variant-numeric: tabular-nums;
+}
 .vte-numeros div:not(:last-child) dt {
   white-space: nowrap;
 }
@@ -369,7 +381,7 @@
   max-width: calc(var(--u) * 425);
   font-size: var(--fs-24);
   line-height: 1.1;
-  color: var(--secondary-light);
+  color: var(--secondary-lighter); /* mesma cor do "Nossos números falam por nós" */
 }
 .vte-faixa {
   position: relative;

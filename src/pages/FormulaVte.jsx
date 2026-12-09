@@ -94,6 +94,20 @@ export default function FormulaVte() {
       gsap.utils.toArray('.vte-ia__logo').forEach((el, i) => {
         gsap.to(el, { y: i % 2 ? 14 : -14, duration: 2.6 + (i % 3) * 0.5, repeat: -1, yoyo: true, ease: 'sine.inOut' })
       })
+      // números: cada linha sobe de uma máscara, os dígitos contam até o valor e a legenda entra em seguida
+      const nums = gsap.timeline({ scrollTrigger: { trigger: '.vte-numeros', start: 'top 80%', once: true } })
+      nums.from('.vte-perf__dir .kicker', { x: -30, opacity: 0, duration: 0.6, ease: 'power3.out' })
+      gsap.utils.toArray('.vte-numeros > div').forEach((row, i) => {
+        const at = 0.25 + i * 0.28
+        nums.from(row.querySelector('.vte-numeros__in'), { yPercent: 110, duration: 0.9, ease: 'power4.out' }, at)
+        row.querySelectorAll('.vte-conta').forEach((el) => {
+          const fim = Number(el.dataset.to)
+          const o = { v: 0 }
+          nums.to(o, { v: fim, duration: 1.4, ease: 'power2.out', onUpdate: () => (el.textContent = Math.round(o.v)) }, at)
+        })
+        nums.from(row.querySelector('dd'), { y: 14, opacity: 0, filter: 'blur(6px)', duration: 0.7, ease: 'power2.out' }, at + 0.35)
+      })
+
       gsap.from('.vte-monitor', { y: 80, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.vte-monitor', start: 'top 85%', once: true } })
       gsap.to('.vte-atuacao__foto img', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.vte-atuacao', start: 'top bottom', end: 'bottom top', scrub: true } })
     }, ref)
@@ -212,12 +226,25 @@ export default function FormulaVte() {
                 ))}
               </ul>
             </div>
-            <div className="vte-perf__dir" data-reveal>
+            <div className="vte-perf__dir">
               <Kicker>Nossos números falam por nós</Kicker>
               <dl className="vte-numeros">
                 {NUMEROS.map(([n, d]) => (
                   <div key={n}>
-                    <dt>{n}</dt>
+                    {/* o número sobe de dentro de uma máscara e os dígitos contam a partir de zero */}
+                    <dt>
+                      <span className="vte-numeros__in">
+                        {n.split(/(\d+)/).map((p, i) =>
+                          /^\d+$/.test(p) ? (
+                            <span key={i} className="vte-conta" data-to={p}>
+                              {p}
+                            </span>
+                          ) : (
+                            p
+                          ),
+                        )}
+                      </span>
+                    </dt>
                     <dd>{d}</dd>
                   </div>
                 ))}
